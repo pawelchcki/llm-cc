@@ -33,8 +33,8 @@ async function run({ details = {} } = {}) {
           assert.ok(!recipes.has(capability), `${capability} called more than once`);
           recipes.set(capability, args);
         }
-        else assert.ok(['configure.badge', 'workflow.artifacts.configure',
-          'workflow.artifacts.run'].includes(capability), capability);
+        else assert.ok(['configure.badge', 'configure.scan', 'scans.publish',
+          'workflow.artifacts.configure', 'workflow.artifacts.run'].includes(capability), capability);
         response = encoder.encode(JSON.stringify({ version: 1, ok, value }));
       },
       poll() { return response.length; },
